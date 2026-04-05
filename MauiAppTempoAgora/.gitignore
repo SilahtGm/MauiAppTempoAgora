@@ -1,0 +1,40 @@
+## Visual Studio
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.docstates
+
+## .NET MAUI e Xamarin
+*.suo
+*.user
+*.userprefs
+*.pyc
+*.pyo
+*.pyd
+
+## Android
+.gradle/
+Captures/
+*.apk
+*.aar
+*.ap_
+
+## iOS / MacCatalyst
+[Dd]erivedData/
+[Bb]uild/
+*.app
+*.framework
+*.xccheckout
+*.xcscmblueprint
+
+## Publish
+publish/
+release/
+
+## Arquivos de Sistema e IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
