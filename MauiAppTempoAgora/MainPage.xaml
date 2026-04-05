@@ -1,35 +1,75 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="MauiAppTempoAgora.MainPage">
-
+             x:Class="MauiAppTempoAgora.MainPage"
+             BackgroundColor="#F5F5F7">
     <ScrollView>
         <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
-            <Image
-                Source="dotnet_bot.png"
-                HeightRequest="185"
-                Aspect="AspectFit"
-                SemanticProperties.Description="dot net bot in a race car number eight" />
+            Padding="30"
+            Spacing="20"
+            VerticalOptions="Center">
 
-            <Label
-                Text="Hello, World!"
-                Style="{StaticResource Headline}"
-                SemanticProperties.HeadingLevel="Level1" />
+            <Label 
+                Text="Previsão do Tempo"
+                FontSize="28"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                TextColor="#1C1C1E" />
 
-            <Label
-                Text="Welcome to &#10;.NET Multi-platform App UI"
-                Style="{StaticResource SubHeadline}"
-                SemanticProperties.HeadingLevel="Level2"
-                SemanticProperties.Description="Welcome to dot net Multi platform App U I" />
+            <Label 
+                Text="Digite a cidade para consultar agora"
+                FontSize="14"
+                HorizontalOptions="Center"
+                TextColor="#636366"
+                Margin="0,0,0,10"/>
 
-            <Button
-                x:Name="CounterBtn"
-                Text="Click me" 
-                SemanticProperties.Hint="Counts the number of times you click"
-                Clicked="OnCounterClicked"
-                HorizontalOptions="Fill" />
+            <Border StrokeShape="RoundRectangle 12"
+                    StrokeThickness="0"
+                    BackgroundColor="White"
+                    Padding="15,5">
+                <Entry x:Name="txt_cidade" 
+                       Placeholder="Ex: São Paulo"
+                       PlaceholderColor="#AEAEB2"
+                       TextColor="Black"
+                       FontSize="16" />
+            </Border>
+
+            <Button Text="Buscar Previsão" 
+                    Clicked="Button_Clicked"
+                    BackgroundColor="#007AFF"
+                    TextColor="White"
+                    CornerRadius="12"
+                    HeightRequest="50"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CharacterSpacing="1" />
+
+            <Border StrokeShape="RoundRectangle 15"
+                    BackgroundColor="#FFFFFF"
+                    StrokeThickness="0"
+                    Padding="20"
+                    Margin="0,10,0,0">
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Resultado:" 
+                           FontSize="12" 
+                           TextColor="#8E8E93" 
+                           HorizontalOptions="Center"/>
+
+                    <Label x:Name="lbl_res" 
+                           Text="Aguardando busca..."
+                           FontSize="18"
+                           TextColor="#1C1C1E"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"
+                           FontAttributes="Italic"/>
+                </VerticalStackLayout>
+
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,5" Opacity="0.1" Radius="10" />
+                </Border.Shadow>
+            </Border>
+
         </VerticalStackLayout>
     </ScrollView>
 
